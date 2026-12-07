@@ -4,24 +4,6 @@ overrides:
   # 6.1.0 so it keeps matching if the pin moves within 6.x. Can be removed when
   # @vercel/routing-utils drops the 6.1.0 pin.
   "path-to-regexp@>=4.0.0 <6.3.0": "^6.3.0"
-  # @vercel/cli-config (via @vercel/functions > @vercel/oidc) pins zod to exactly
-  # 4.1.11, even in the latest 0.3.5. GHSA-mrhx-c7xc-m3w5, fixed in 4.6.6.
-  # Can be removed when @vercel/cli-config drops the exact pin.
-  "zod@>=4.0.0 <4.6.6": "^4.6.6"
-  # @napi-rs/wasm-runtime (via @astrojs/check > @astrojs/astro2tsx) resolves
-  # @emnapi/runtime to 2.0.0-beta.2 next to @emnapi/core 1.x, which crashes
-  # `astro check` ("this.bridge.setLastError is not a function"). Keep both on
-  # stable 1.x. Can be removed when emnapi 2.0 is stable.
-  "@emnapi/runtime@>=2.0.0-0": "^1.7.1"
-  "@emnapi/core@>=2.0.0-0": "^1.7.1"
-  # @vercel/nft (even the latest 1.11.1) declares glob ^13, and
-  # GHSA-3g3m-2fjr-6pw4 flags all of 13.x (13.0.7 backports the fix but is
-  # still in the advisory's range; first patched is 14.0.2). nft only
-  # calls `glob(pattern, { mark, ignore, dot, nodir })`, which 14 keeps,
-  # CommonJS build included; 14 also brings minimatch 11, which fixes
-  # GHSA-g3hv-75wg-m249. Verified with an identical .vercel/output file list.
-  # Can be removed when @vercel/nft moves to glob ^14.
-  "glob@>=9.0.0 <14.0.2": "^14.0.2"
 
 allowBuilds:
   esbuild: true
